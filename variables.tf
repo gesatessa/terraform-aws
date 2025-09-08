@@ -23,3 +23,14 @@ variable "cluster_version" {
   # pick a supported version for your region
   default = "1.32"
 }
+
+variable "instance_types" {
+  type    = list(string)
+  default = ["t3.micro", "t3.small", "t3.medium"] # ✅ multiple types
+}
+
+variable "ami_type" {
+  type    = string
+  default = "AL2023_x86_64_STANDARD"
+  # "AL2_x86_64" Amazon Linux 2 is being phased out
+}
