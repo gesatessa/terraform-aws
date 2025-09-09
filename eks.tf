@@ -13,7 +13,9 @@ module "eks" {
   create_cloudwatch_log_group    = true
   cluster_endpoint_public_access = true
 
-  enable_cluster_creator_admin_permissions = true
+  # ❌ Don't rely on legacy aws-auth bootstrap
+  # ✅ We grant admin access explicitly using aws_eks_access_policy_association
+  enable_cluster_creator_admin_permissions = false
 
   cluster_addons = {
     coredns    = { most_recent = true }
@@ -28,7 +30,7 @@ module "eks" {
       capacity_type  = "ON_DEMAND"
       min_size       = 1
       max_size       = 4
-      desired_size   = 1
+      desired_size   = 2
 
       labels = { role = "general" }
 

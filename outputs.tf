@@ -1,3 +1,7 @@
+# ==============================================
+# outputs.tf
+# ==============================================
+
 output "region" {
   value = var.region
 }
@@ -10,7 +14,17 @@ output "cluster_endpoint" {
   value = module.eks.cluster_endpoint
 }
 
-output "kubectl_configure_cmd" {
-  description = "Run this to set your kubeconfig"
-  value       = "aws eks update-kubeconfig --region ${var.region} --name ${module.eks.cluster_name}"
+output "kubectl_next_steps" {
+  description = "Commands to configure kubectl and verify Cluster Autoscaler"
+  value = <<EOT
+==============================
+🚀 Next Steps
+==============================
+
+1️⃣ Configure kubectl to access the EKS cluster:
+aws eks update-kubeconfig --region ${var.region} --name ${module.eks.cluster_name}
+
+2️⃣ Verify Cluster Autoscaler is deployed and running:
+kubectl get pods -n kube-system -l app.kubernetes.io/name=aws-cluster-autoscaler
+EOT
 }
