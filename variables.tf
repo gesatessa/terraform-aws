@@ -48,3 +48,9 @@ variable "eks_admin_principal_arn" {
   type        = string
   description = "IAM user or role ARN to be granted cluster admin via EKS Access Policy"
 }
+
+variable "argocd_chart_version" {
+  description = "Version of the ArgoCD Helm chart"
+  type        = string
+  default     = "7.3.4" # pick a stable version
+}
