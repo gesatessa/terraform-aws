@@ -16,7 +16,7 @@ output "cluster_endpoint" {
 
 output "kubectl_next_steps" {
   description = "Commands to configure kubectl and verify Cluster Autoscaler"
-  value = <<EOT
+  value       = <<EOT
 ==============================
 🚀 Next Steps
 ==============================
@@ -26,5 +26,10 @@ aws eks update-kubeconfig --region ${var.region} --name ${module.eks.cluster_nam
 
 2️⃣ Verify Cluster Autoscaler is deployed and running:
 kubectl get pods -n kube-system -l app.kubernetes.io/name=aws-cluster-autoscaler
+
+3️⃣ Verify AWS Load Balancer Controller is running:
+kubectl get pods -n kube-system -l app.kubernetes.io/name=aws-load-balancer-controller
+==============================
+
 EOT
 }

@@ -8,11 +8,15 @@ terraform {
 
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.30"
+      version = "~> 2.38"
     }
     helm = {
       source  = "hashicorp/helm"
       version = "~> 3.0"
+    }
+    http = {
+      source  = "hashicorp/http"
+      version = "~> 3.5"
     }
 
   }
